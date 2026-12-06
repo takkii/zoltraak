@@ -31,27 +31,28 @@ https://github.com/takkii/.file
 
 ==============================================================================
 
-※plugins/command.vimをsourceで適用していることが条件です。
+" .fileは、zoltraakを初期値で指定しています。
 
-" Defxなどを有効化
+" Vim-Plug
+command PLI :PlugInstall
+command PLU :PlugUpdate
+
+" PATH
+command CH :checkhealth
 command URP :UpdateRemotePlugins
 
-" 行にカーソルを停止、ブレークポイント
-:BreakPoint
+" Mason
+command MA :Mason
 
-" デバッグUI起動
-:UIOpen
+" Defx-Icon
+command DefxF :Defx -columns=icons:filename:type
 
-" ランチ状態で起動します。
-:CON
-
-" UI 非表示
-:UIToggle
-
-" デバッグUI解除
-:UIClose
-
-" UIなし、インタラクティブ
-:RPOpen
+" nvim-dap | UI
+command CON :lua require('dap').continue()
+command BreakPoint :lua require('dap').toggle_breakpoint()
+command RPOpen :lua require('dap').repl.open()
+command UIOpen :lua require('dapui').open()
+command UIClose :lua require('dapui').close()
+command UIToggle :lua require('dapui').toggle()
 
 ==============================================================================
