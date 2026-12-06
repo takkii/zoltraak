@@ -1,9 +1,9 @@
 *zoltraak*
 
-version: 2026/03/30
+version: 2026/12/06
 Author: Takayuki Kamiyama
 mail to: karuma.reason@gmail.com
-License: MIT
+License: Vim
 
 ==============================================================================
 
@@ -31,27 +31,28 @@ https://github.com/takkii/.file
 
 ==============================================================================
 
-※The condition is that plugins/command.vim is applied as source.
+" .file and zoltraak are specified with their default.
 
-" Defx etc, Enable
+" Vim-Plug
+command PLI :PlugInstall
+command PLU :PlugUpdate
+
+" PATH
+command CH :checkhealth
 command URP :UpdateRemotePlugins
 
-" Stop cursor at line, breakpoint
-:BreakPoint
+" Mason
+command MA :Mason
 
-" start debug UI
-:UIOpen
+" Defx-Icon
+command DefxF :Defx -columns=icons:filename:type
 
-" It will start in launch mode.
-:CON
-
-" UI hidden
-:UIToggle
-
-" Release debug UI
-:UIClose
-
-" No UI, interactive
-:RPOpen
+" nvim-dap | UI
+command CON :lua require('dap').continue()
+command BreakPoint :lua require('dap').toggle_breakpoint()
+command RPOpen :lua require('dap').repl.open()
+command UIOpen :lua require('dapui').open()
+command UIClose :lua require('dapui').close()
+command UIToggle :lua require('dapui').toggle()
 
 ==============================================================================
